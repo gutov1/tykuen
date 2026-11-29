@@ -77,7 +77,7 @@ export function ListingDetailPage({
   }, [currentUserId, isOwner, listing.id]);
 
   async function handleShare() {
-    const shareUrl = `${window.location.origin}/?listing=${encodeURIComponent(listing.id)}`;
+    const shareUrl = `${window.location.origin}${import.meta.env.BASE_URL}?listing=${encodeURIComponent(listing.id)}`;
     try {
       if (navigator.share) {
         await navigator.share({
