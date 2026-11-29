@@ -332,7 +332,7 @@ function App() {
       <header className="topbar">
         <a
           className="brand"
-          href="/"
+          href={import.meta.env.BASE_URL}
           aria-label="Тыкуэн — главная"
           onClick={(event) => {
             event.preventDefault();
@@ -749,7 +749,7 @@ function App() {
       <footer className="footer">
         <a
           className="brand footer-brand"
-          href="/"
+          href={import.meta.env.BASE_URL}
           onClick={(event) => {
             event.preventDefault();
             navigateTo('feed');
