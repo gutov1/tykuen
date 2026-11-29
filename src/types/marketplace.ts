@@ -108,6 +108,8 @@ export interface Conversation {
 export interface PublishQuota {
   canPublish: boolean;
   nextAvailableAt: string | null;
+  dailyCount: number;
+  maxDailyCount: number;
   activeCount: number;
   maxActiveCount: number;
 }

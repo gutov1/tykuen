@@ -54,7 +54,7 @@ describe('format helpers', () => {
 
   it('maps database limit errors into Russian messages', () => {
     expect(extractErrorMessage(new Error('DAILY_LISTING_LIMIT: exceeded'), 'fallback')).toMatch(
-      /1 раз в 24 часа/,
+      /5 объявлений за 24 часа/,
     );
     expect(extractErrorMessage(new Error('ACTIVE_LISTINGS_LIMIT: exceeded'), 'fallback')).toMatch(
       /50 активных объявлений/,

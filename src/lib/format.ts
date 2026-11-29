@@ -128,7 +128,7 @@ export function extractErrorMessage(error: unknown, fallback: string): string {
 
   const normalized = message.toLocaleLowerCase('ru');
   if (normalized.includes('daily_listing_limit')) {
-    return 'Новое объявление можно публиковать 1 раз в 24 часа (удаление объявления не сбрасывает лимит).';
+    return 'Можно публиковать не более 5 объявлений за 24 часа (удаление объявления не сбрасывает лимит).';
   }
   if (normalized.includes('active_listings_limit')) {
     return 'Достигнут лимит в 50 активных объявлений. Отметьте завершённые как «Продано».';

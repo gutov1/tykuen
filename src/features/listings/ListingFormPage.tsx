@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import {
   DEAL_META,
   MAX_ACTIVE_LISTINGS,
+  MAX_DAILY_LISTINGS,
   PRODUCT_CATEGORIES,
   SERVICE_CATEGORIES,
   SERVICE_PAYMENT_PRESETS,
@@ -85,6 +86,8 @@ export function ListingFormPage({
           setQuota({
             canPublish: true,
             nextAvailableAt: null,
+            dailyCount: 0,
+            maxDailyCount: MAX_DAILY_LISTINGS,
             activeCount: 0,
             maxActiveCount: MAX_ACTIVE_LISTINGS,
           });
@@ -259,15 +262,15 @@ export function ListingFormPage({
             <div>
               <strong>
                 {quota.canPublish
-                  ? 'Можно опубликовать 1 новое объявление сегодня'
+                  ? `Сегодня доступно ещё ${quota.maxDailyCount - quota.dailyCount} из ${quota.maxDailyCount} публикаций`
                   : 'Суточный лимит публикации уже использован'}
               </strong>
               <p>
                 {quota.canPublish
-                  ? `Активных объявлений: ${quota.activeCount} из ${quota.maxActiveCount}. Следующее можно будет разместить через 24 часа после публикации.`
+                  ? `Опубликовано за 24 часа: ${quota.dailyCount} из ${quota.maxDailyCount}. Активных объявлений: ${quota.activeCount} из ${quota.maxActiveCount}.`
                   : quota.activeCount >= quota.maxActiveCount
                     ? `Достигнут предел ${quota.maxActiveCount} активных объявлений. Отметь завершённые как «Продано».`
-                    : `Новое объявление можно публиковать 1 раз в 24 часа (удаление не сбрасывает лимит). Доступно после ${
+                    : `Можно публиковать до ${quota.maxDailyCount} объявлений за 24 часа (удаление не сбрасывает лимит). Следующее станет доступно после ${
                         quota.nextAvailableAt
                           ? new Date(quota.nextAvailableAt).toLocaleString('ru-RU', {
                               day: '2-digit',
