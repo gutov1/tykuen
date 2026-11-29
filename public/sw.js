@@ -1,10 +1,10 @@
-const CACHE_NAME = 'tykuen-shell-v1';
+const CACHE_NAME = 'tykuen-shell-v2';
 const SHELL_URLS = [
-  '/',
-  '/manifest.webmanifest',
-  '/logo.svg',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
+  './',
+  './manifest.webmanifest',
+  './logo.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
 ];
 
 self.addEventListener('install', (event) => {
@@ -37,7 +37,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).catch(() => caches.match('/') || Response.error()));
+    event.respondWith(fetch(request).catch(() => caches.match('./') || Response.error()));
     return;
   }
 
