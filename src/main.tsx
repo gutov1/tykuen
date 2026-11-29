@@ -3,6 +3,14 @@ import { createRoot } from 'react-dom/client';
 import App from './app/App';
 import './styles/global.css';
 
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch((error) => {
+      console.warn('Не удалось зарегистрировать Service Worker:', error);
+    });
+  });
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
