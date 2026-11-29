@@ -102,9 +102,12 @@ export async function addFavorite(userId: string, listingId: string): Promise<vo
   const client = assertClient();
   const { error } = await client
     .from('favorites')
-    .upsert({ user_id: userId, listing_id: listingId }, { onConflict: 'user_id,listing_id' });
+    .insert({ user_id: userId, listing_id: listingId });
 
-  if (error) throw error;
+  // Код 23505 означает, что объявление уже в избранном — повторная вставка не является ошибкой.
+  if (error && error.code !== '23505') {
+    throw error;
+  }
 }
 
 export async function removeFavorite(userId: string, listingId: string): Promise<void> {
