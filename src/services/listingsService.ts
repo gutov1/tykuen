@@ -1,4 +1,8 @@
-import { MAX_ACTIVE_LISTINGS, MAX_IMAGES_PER_LISTING } from '../constants/categories';
+import {
+  MAX_ACTIVE_LISTINGS,
+  MAX_DAILY_LISTINGS,
+  MAX_IMAGES_PER_LISTING,
+} from '../constants/categories';
 import { ALL_KBR_SETTLEMENTS } from '../constants/settlements';
 import type { ProcessedImage } from '../lib/imageProcessor';
 import { supabase } from '../lib/supabase';
@@ -150,6 +154,8 @@ export async function fetchPublishQuota(userId: string): Promise<PublishQuota> {
     return {
       canPublish: false,
       nextAvailableAt: null,
+      dailyCount: 0,
+      maxDailyCount: MAX_DAILY_LISTINGS,
       activeCount: 0,
       maxActiveCount: MAX_ACTIVE_LISTINGS,
     };
@@ -163,8 +169,7 @@ export async function fetchPublishQuota(userId: string): Promise<PublishQuota> {
       .select('created_at')
       .eq('user_id', userId)
       .gte('created_at', sinceIso)
-      .order('created_at', { ascending: false })
-      .limit(1),
+      .order('created_at', { ascending: true }),
     supabase
       .from('listings')
       .select('id', { count: 'exact', head: true })
@@ -175,15 +180,20 @@ export async function fetchPublishQuota(userId: string): Promise<PublishQuota> {
   if (logRes.error) throw logRes.error;
   if (activeRes.error) throw activeRes.error;
 
-  const lastLog = logRes.data?.[0]?.created_at ?? null;
+  const logRows = logRes.data ?? [];
+  const dailyCount = logRows.length;
   const activeCount = activeRes.count ?? 0;
-  const nextAvailableAt = lastLog
-    ? new Date(new Date(lastLog).getTime() + DAY_MS).toISOString()
-    : null;
+  const oldestInWindow = logRows[0]?.created_at ?? null;
+  const nextAvailableAt =
+    dailyCount >= MAX_DAILY_LISTINGS && oldestInWindow
+      ? new Date(new Date(oldestInWindow).getTime() + DAY_MS).toISOString()
+      : null;
 
   return {
-    canPublish: !lastLog && activeCount < MAX_ACTIVE_LISTINGS,
+    canPublish: dailyCount < MAX_DAILY_LISTINGS && activeCount < MAX_ACTIVE_LISTINGS,
     nextAvailableAt,
+    dailyCount,
+    maxDailyCount: MAX_DAILY_LISTINGS,
     activeCount,
     maxActiveCount: MAX_ACTIVE_LISTINGS,
   };

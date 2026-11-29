@@ -479,19 +479,17 @@ security definer
 set search_path = ''
 as $$
 declare
-  recent_created_at timestamptz;
+  recent_count integer;
   active_total integer;
 begin
-  select lcl.created_at
-  into recent_created_at
+  select count(*)
+  into recent_count
   from public.listing_creation_log lcl
   where lcl.user_id = new.owner_id
-    and lcl.created_at > now() - interval '24 hours'
-  order by lcl.created_at desc
-  limit 1;
+    and lcl.created_at > now() - interval '24 hours';
 
-  if found then
-    raise exception 'DAILY_LISTING_LIMIT: Можно размещать не более 1 объявления за 24 часа (попробуйте позже)'
+  if recent_count >= 5 then
+    raise exception 'DAILY_LISTING_LIMIT: Можно размещать не более 5 объявлений за 24 часа (попробуйте позже)'
       using errcode = 'P0001';
   end if;
 
