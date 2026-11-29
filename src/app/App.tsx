@@ -263,6 +263,7 @@ function App() {
         return rollback;
       });
       console.error('Ошибка избранного:', caught);
+      window.alert(extractErrorMessage(caught, 'Не удалось обновить избранное.'));
     }
   }
 
