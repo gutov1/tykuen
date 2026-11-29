@@ -7,6 +7,7 @@ export interface CategoryMeta {
 }
 
 export const MAX_IMAGES_PER_LISTING = 5;
+export const MAX_DAILY_LISTINGS = 5;
 export const MAX_ACTIVE_LISTINGS = 50;
 
 export const PRODUCT_CATEGORIES: readonly CategoryMeta[] = [

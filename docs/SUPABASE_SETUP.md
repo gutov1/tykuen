@@ -24,7 +24,7 @@ VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY
 Открой **SQL Editor** в Supabase и последовательно выполни:
 
 1. `supabase/migrations/202610120001_profiles.sql` — таблица `public.profiles`, базовые политики RLS и триггер создания профиля при регистрации.
-2. `supabase/migrations/202611290001_marketplace_core.sql` — таблицы `listings`, `listing_images`, `listing_creation_log`, `favorites`, `conversations`, `conversation_participants`, `messages`, `reports`, триггеры ограничений («1 объявление за 24 часа» даже при удалении и «до 50 активных объявлений»), RPC `get_or_create_conversation` и `delete_own_account`, публичный бакет `listing-images` в Storage с политиками RLS и публикация `supabase_realtime` для чата.
+2. `supabase/migrations/202611290001_marketplace_core.sql` — таблицы `listings`, `listing_images`, `listing_creation_log`, `favorites`, `conversations`, `conversation_participants`, `messages`, `reports`, триггеры ограничений («до 5 объявлений за 24 часа» даже при удалении и «до 50 активных объявлений»), RPC `get_or_create_conversation` и `delete_own_account`, публичный бакет `listing-images` в Storage с политиками RLS и публикация `supabase_realtime` для чата.
 3. _(По желанию для презентации)_ Зарегистрируй хотя бы одного пользователя в интерфейсе и выполни `supabase/seed_demo.sql` — скрипт добавит 6 демонстрационных объявлений по городам КБР.
 
 ## 4. Проверь работу
@@ -38,4 +38,4 @@ VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY
 
 - Для входа, данных, Storage и чата используется реальный Supabase, а не локальная имитация.
 - В браузере используется только publishable/anon key с включённым RLS.
-- Ограничения публикаций (1 объявление в 24 часа, 50 активных) и запрет редактирования чужих данных проверяются триггерами и RLS-политиками на уровне PostgreSQL.
+- Ограничения публикаций (до 5 объявлений за 24 часа, 50 активных) и запрет редактирования чужих данных проверяются триггерами и RLS-политиками на уровне PostgreSQL.
