@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AppIcon, CategoryIcon, DealIcon, HeartIcon } from '../../components/Icons';
 import { DEAL_META, getCategoryMeta } from '../../constants/categories';
 import {
   extractErrorMessage,
@@ -121,7 +122,8 @@ export function ListingDetailPage({
     <section className="detail-page">
       <div className="page-top-bar">
         <button className="back-pill" type="button" onClick={onBack}>
-          ← К ленте объявлений
+          <AppIcon name="arrowLeft" size={14} />
+          <span>К ленте объявлений</span>
         </button>
         <div className="page-top-meta">
           <span>{listing.kind === 'service' ? 'Услуга' : 'Товар'}</span>
@@ -143,7 +145,9 @@ export function ListingDetailPage({
               />
             ) : (
               <div className="detail-empty-visual">
-                <span>{categoryMeta.icon}</span>
+                <span className="detail-empty-badge" aria-hidden="true">
+                  <CategoryIcon icon={categoryMeta.icon} size={46} />
+                </span>
                 <p>Фотографии не добавлены</p>
               </div>
             )}
@@ -162,7 +166,7 @@ export function ListingDetailPage({
                     )
                   }
                 >
-                  ‹
+                  <AppIcon name="chevronLeft" size={18} />
                 </button>
                 <button
                   className="gallery-arrow next"
@@ -170,7 +174,7 @@ export function ListingDetailPage({
                   aria-label="Следующее фото"
                   onClick={() => setActivePhotoIndex((prev) => (prev + 1) % safeImages.length)}
                 >
-                  ›
+                  <AppIcon name="chevronRight" size={18} />
                 </button>
               </>
             )}
@@ -202,8 +206,9 @@ export function ListingDetailPage({
           <div className="detail-summary-card">
             <div className="detail-deals">
               {listing.deal_types.map((deal) => (
-                <span className="deal-badge" key={deal}>
-                  {DEAL_META[deal].badge}
+                <span className={`deal-badge deal-${deal}`} key={deal}>
+                  <DealIcon deal={deal} size={12} />
+                  <span>{DEAL_META[deal].badge}</span>
                 </span>
               ))}
               {listing.status === 'sold' && <span className="deal-badge sold">Продано</span>}
@@ -227,7 +232,10 @@ export function ListingDetailPage({
             )}
 
             <div className="detail-location-line">
-              <span>📍 {formatLocation(listing.settlement, listing.district)}</span>
+              <span className="inline-icon-text">
+                <AppIcon name="pin" size={14} />
+                <span>{formatLocation(listing.settlement, listing.district)}</span>
+              </span>
             </div>
 
             {feedback && (
@@ -250,7 +258,8 @@ export function ListingDetailPage({
                     disabled={busyAction}
                     onClick={() => setConfirmAction('sold')}
                   >
-                    ✓ Отметить как «Продано»
+                    <AppIcon name="check" size={14} />
+                    <span>Отметить как «Продано»</span>
                   </button>
                 )}
                 <button
@@ -316,7 +325,8 @@ export function ListingDetailPage({
                     onStartChat(listing);
                   }}
                 >
-                  Написать владельцу <span aria-hidden="true">↗</span>
+                  <span>Написать владельцу</span>
+                  <AppIcon name="arrowUpRight" size={15} />
                 </button>
 
                 <div className="detail-secondary-row">
@@ -331,7 +341,8 @@ export function ListingDetailPage({
                       onToggleFavorite(listing.id);
                     }}
                   >
-                    {isFavorite ? '♥ В избранном' : '♡ В избранное'}
+                    <HeartIcon filled={isFavorite} size={15} />
+                    <span>{isFavorite ? 'В избранном' : 'В избранное'}</span>
                   </button>
                   <button className="btn-ghost" type="button" onClick={handleShare}>
                     Поделиться
@@ -350,7 +361,14 @@ export function ListingDetailPage({
                     setReportOpen(true);
                   }}
                 >
-                  {alreadyReported ? 'Жалоба уже отправлена' : '⚑ Пожаловаться на объявление'}
+                  {alreadyReported ? (
+                    'Жалоба уже отправлена'
+                  ) : (
+                    <span className="inline-icon-text">
+                      <AppIcon name="flag" size={13} />
+                      <span>Пожаловаться на объявление</span>
+                    </span>
+                  )}
                 </button>
               </div>
             )}
@@ -363,7 +381,10 @@ export function ListingDetailPage({
               </div>
               <div className="seller-meta">
                 <strong>{listing.owner.full_name}</strong>
-                <span>📍 {listing.owner.settlement}</span>
+                <span className="inline-icon-text">
+                  <AppIcon name="pin" size={12} />
+                  <span>{listing.owner.settlement}</span>
+                </span>
                 <span>На Тыкуэн {formatRegistrationDate(listing.owner.created_at)}</span>
               </div>
               {!isOwner && (
@@ -374,7 +395,8 @@ export function ListingDetailPage({
                     if (listing.owner) onOpenSeller(listing.owner);
                   }}
                 >
-                  Профиль ↗
+                  <span>Профиль</span>
+                  <AppIcon name="arrowUpRight" size={13} />
                 </button>
               )}
             </div>
@@ -404,7 +426,7 @@ export function ListingDetailPage({
             aria-label="Закрыть просмотр"
             onClick={() => setLightboxOpen(false)}
           >
-            ×
+            <AppIcon name="close" size={18} />
           </button>
           <img
             src={activeImage.public_url}

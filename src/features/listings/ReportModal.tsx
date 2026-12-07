@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { AppIcon } from '../../components/Icons';
 import { REPORT_REASONS } from '../../constants/categories';
 import { extractErrorMessage } from '../../lib/format';
 import { submitReport } from '../../services/reportsService';
@@ -59,7 +60,7 @@ export function ReportModal({
         aria-labelledby="report-title"
       >
         <button className="auth-close" type="button" aria-label="Закрыть" onClick={onClose}>
-          ×
+          <AppIcon name="close" size={17} />
         </button>
         <div className="eyebrow auth-eyebrow">БЕЗОПАСНОСТЬ СООБЩЕСТВА</div>
         <h2 id="report-title">Пожаловаться</h2>
@@ -101,7 +102,9 @@ export function ReportModal({
 
           <button className="auth-submit" type="submit" disabled={busy}>
             {busy ? 'Отправка…' : 'Отправить жалобу'}
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true">
+              <AppIcon name="arrowUpRight" size={16} />
+            </span>
           </button>
         </form>
       </section>
