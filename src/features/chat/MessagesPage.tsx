@@ -6,6 +6,7 @@ import {
   type FormEvent,
   type KeyboardEvent,
 } from 'react';
+import { AppIcon } from '../../components/Icons';
 import {
   extractErrorMessage,
   formatListingPrice,
@@ -182,7 +183,8 @@ export function MessagesPage({
     <section className="subpage chat-page">
       <div className="page-top-bar">
         <button className="back-pill" type="button" onClick={onBack}>
-          ← К ленте
+          <AppIcon name="arrowLeft" size={14} />
+          <span>К ленте</span>
         </button>
       </div>
 
@@ -197,7 +199,9 @@ export function MessagesPage({
         <div className="state-card">Загружаем ваши чаты…</div>
       ) : conversations.length === 0 ? (
         <div className="empty-state">
-          <span aria-hidden="true">💬</span>
+          <span className="empty-state-icon" aria-hidden="true">
+            <AppIcon name="message" size={30} />
+          </span>
           <h3>Сообщений пока нет</h3>
           <p>Открой любое объявление и нажми «Написать владельцу», чтобы договориться о встрече.</p>
           <button type="button" onClick={onBack}>
@@ -252,12 +256,16 @@ export function MessagesPage({
                     type="button"
                     onClick={() => setActiveId(null)}
                   >
-                    ← Чаты
+                    <AppIcon name="arrowLeft" size={13} />
+                    <span>Чаты</span>
                   </button>
                   <div className="chat-head-peer">
                     <strong>{activeConversation.peer?.full_name ?? 'Пользователь'}</strong>
                     {activeConversation.peer && (
-                      <span>📍 {activeConversation.peer.settlement}</span>
+                      <span className="inline-icon-text">
+                        <AppIcon name="pin" size={12} />
+                        <span>{activeConversation.peer.settlement}</span>
+                      </span>
                     )}
                   </div>
                   {activeConversation.peer && (
@@ -288,7 +296,12 @@ export function MessagesPage({
                       <img src={activeConversation.listing.images[0].public_url} alt="" />
                     ) : (
                       <span className="chat-pinned-icon" aria-hidden="true">
-                        {activeConversation.listing.kind === 'service' ? '✦' : '📦'}
+                        <AppIcon
+                          name={
+                            activeConversation.listing.kind === 'service' ? 'sparkles' : 'package'
+                          }
+                          size={18}
+                        />
                       </span>
                     )}
                     <div>
@@ -299,7 +312,7 @@ export function MessagesPage({
                       </span>
                     </div>
                     <span className="chat-pinned-arrow" aria-hidden="true">
-                      ↗
+                      <AppIcon name="arrowUpRight" size={15} />
                     </span>
                   </button>
                 )}
@@ -367,7 +380,7 @@ export function MessagesPage({
                     aria-expanded={emojiOpen}
                     onClick={() => setEmojiOpen((prev) => !prev)}
                   >
-                    😊
+                    <AppIcon name="smile" size={18} />
                   </button>
                   <textarea
                     rows={1}
@@ -383,7 +396,11 @@ export function MessagesPage({
                     disabled={sending || !draft.trim()}
                     aria-label="Отправить сообщение"
                   >
-                    {sending ? '…' : '↗'}
+                    {sending ? (
+                      <AppIcon name="loader" size={16} className="icon-spin" />
+                    ) : (
+                      <AppIcon name="arrowUpRight" size={17} />
+                    )}
                   </button>
                 </form>
               </>

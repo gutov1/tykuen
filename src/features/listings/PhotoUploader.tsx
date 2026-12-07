@@ -1,4 +1,5 @@
 import { useRef, useState, type ChangeEvent } from 'react';
+import { AppIcon } from '../../components/Icons';
 import { MAX_IMAGES_PER_LISTING } from '../../constants/categories';
 import { compressListingImage } from '../../lib/imageProcessor';
 import type { EditablePhotoItem } from '../../services/listingsService';
@@ -96,7 +97,7 @@ export function PhotoUploader({ items, onChange }: PhotoUploaderProps) {
                   disabled={index === 0}
                   onClick={() => movePhoto(index, -1)}
                 >
-                  ←
+                  <AppIcon name="arrowLeft" size={13} />
                 </button>
                 <button
                   type="button"
@@ -104,7 +105,7 @@ export function PhotoUploader({ items, onChange }: PhotoUploaderProps) {
                   disabled={index === items.length - 1}
                   onClick={() => movePhoto(index, 1)}
                 >
-                  →
+                  <AppIcon name="arrowRight" size={13} />
                 </button>
                 <button
                   type="button"
@@ -112,7 +113,7 @@ export function PhotoUploader({ items, onChange }: PhotoUploaderProps) {
                   aria-label="Удалить фото"
                   onClick={() => removePhoto(index)}
                 >
-                  ×
+                  <AppIcon name="close" size={13} />
                 </button>
               </div>
             </div>
@@ -126,7 +127,13 @@ export function PhotoUploader({ items, onChange }: PhotoUploaderProps) {
             disabled={processing}
             onClick={() => inputRef.current?.click()}
           >
-            <span>{processing ? '⏳' : '+'}</span>
+            <span>
+              {processing ? (
+                <AppIcon name="loader" size={22} className="icon-spin" />
+              ) : (
+                <AppIcon name="plus" size={22} />
+              )}
+            </span>
             <strong>{processing ? 'Сжимаем…' : 'Добавить фото'}</strong>
           </button>
         )}

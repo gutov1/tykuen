@@ -20,7 +20,7 @@ describe('format helpers', () => {
         price: null,
         deal_types: ['free'],
       }),
-    ).toBe('🎁 Бесплатно');
+    ).toBe('Бесплатно');
 
     expect(
       formatListingPrice({
@@ -29,7 +29,7 @@ describe('format helpers', () => {
         price: null,
         deal_types: ['barter'],
       }),
-    ).toBe('🔄 Бартер');
+    ).toBe('Бартер');
 
     expect(
       formatListingPrice({

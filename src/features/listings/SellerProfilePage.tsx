@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AppIcon } from '../../components/Icons';
 import { ListingCard } from '../../components/ListingCard';
 import { extractErrorMessage, formatRegistrationDate } from '../../lib/format';
 import { fetchUserListings } from '../../services/listingsService';
@@ -56,7 +57,8 @@ export function SellerProfilePage({
     <section className="subpage">
       <div className="page-top-bar">
         <button className="back-pill" type="button" onClick={onBack}>
-          ← Назад
+          <AppIcon name="arrowLeft" size={14} />
+          <span>Назад</span>
         </button>
       </div>
 
@@ -67,8 +69,11 @@ export function SellerProfilePage({
         <div className="seller-hero-info">
           <div className="eyebrow">ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ</div>
           <h1>{seller.full_name}</h1>
-          <p>
-            📍 {seller.settlement} · На Тыкуэн {formatRegistrationDate(seller.created_at)}
+          <p className="inline-icon-text">
+            <AppIcon name="pin" size={13} />
+            <span>
+              {seller.settlement} · На Тыкуэн {formatRegistrationDate(seller.created_at)}
+            </span>
           </p>
         </div>
         {!isSelf && (
@@ -83,7 +88,8 @@ export function SellerProfilePage({
               onStartDirectChat(seller.id);
             }}
           >
-            Написать сообщение <span aria-hidden="true">↗</span>
+            <span>Написать сообщение</span>
+            <AppIcon name="arrowUpRight" size={15} />
           </button>
         )}
       </div>
@@ -96,7 +102,9 @@ export function SellerProfilePage({
         <div className="state-card error">{error}</div>
       ) : listings.length === 0 ? (
         <div className="empty-state">
-          <span aria-hidden="true">✳</span>
+          <span className="empty-state-icon" aria-hidden="true">
+            <AppIcon name="package" size={30} />
+          </span>
           <h3>Активных объявлений пока нет</h3>
           <p>Когда пользователь разместит новое объявление, оно появится здесь.</p>
         </div>

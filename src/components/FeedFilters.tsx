@@ -1,6 +1,7 @@
 import { ALL_CATEGORIES, PRODUCT_CATEGORIES, SERVICE_CATEGORIES } from '../constants/categories';
 import { ALL_KBR_SETTLEMENTS, KBR_SETTLEMENTS } from '../constants/settlements';
 import type { DealType, ListingFilters, ListingKind } from '../types/marketplace';
+import { AppIcon, CategoryIcon } from './Icons';
 
 interface FeedFiltersProps {
   filters: ListingFilters;
@@ -39,7 +40,7 @@ export function FeedFilters({ filters, totalFound, onChange, onReset }: FeedFilt
       <div className="search-row">
         <label className="search-box">
           <span className="search-symbol" aria-hidden="true">
-            ⌕
+            <AppIcon name="search" size={17} />
           </span>
           <input
             aria-label="Поиск"
@@ -55,7 +56,7 @@ export function FeedFilters({ filters, totalFound, onChange, onReset }: FeedFilt
               aria-label="Очистить поиск"
               onClick={() => onChange({ ...filters, query: '' })}
             >
-              ×
+              <AppIcon name="close" size={12} />
             </button>
           ) : (
             <kbd>↵</kbd>
@@ -63,7 +64,9 @@ export function FeedFilters({ filters, totalFound, onChange, onReset }: FeedFilt
         </label>
 
         <label className="location-select-wrap">
-          <span aria-hidden="true">📍</span>
+          <span className="location-select-icon" aria-hidden="true">
+            <AppIcon name="pin" size={16} />
+          </span>
           <select
             aria-label="Населённый пункт"
             value={filters.settlement}
@@ -112,9 +115,9 @@ export function FeedFilters({ filters, totalFound, onChange, onReset }: FeedFilt
               }
             >
               <option value="all">Любая</option>
-              <option value="sell">💰 Продам</option>
-              <option value="barter">🔄 Обменяю</option>
-              <option value="free">🎁 Бесплатно</option>
+              <option value="sell">Продам</option>
+              <option value="barter">Обменяю</option>
+              <option value="free">Бесплатно</option>
             </select>
           </label>
 
@@ -153,8 +156,10 @@ export function FeedFilters({ filters, totalFound, onChange, onReset }: FeedFilt
           aria-pressed={filters.category === 'Все'}
           onClick={() => onChange({ ...filters, category: 'Все' })}
         >
-          <span aria-hidden="true">✳</span>
-          Все категории
+          <span className="category-chip-icon neutral" aria-hidden="true">
+            <CategoryIcon icon="all" size={13} />
+          </span>
+          <span>Все категории</span>
         </button>
         {categoryOptions.map((category) => (
           <button
@@ -166,8 +171,10 @@ export function FeedFilters({ filters, totalFound, onChange, onReset }: FeedFilt
             aria-pressed={filters.category === category.label}
             onClick={() => onChange({ ...filters, category: category.label })}
           >
-            <span aria-hidden="true">{category.icon}</span>
-            {category.label}
+            <span className={`category-chip-icon ${category.tone}`} aria-hidden="true">
+              <CategoryIcon icon={category.icon} size={13} />
+            </span>
+            <span>{category.label}</span>
           </button>
         ))}
       </div>

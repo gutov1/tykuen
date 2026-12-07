@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AppIcon, HeartIcon } from '../../components/Icons';
 import { ListingCard } from '../../components/ListingCard';
 import { extractErrorMessage } from '../../lib/format';
 import { fetchFavoriteListings } from '../../services/favoritesService';
@@ -49,7 +50,8 @@ export function FavoritesPage({
     <section className="subpage">
       <div className="page-top-bar">
         <button className="back-pill" type="button" onClick={onBack}>
-          ← К ленте
+          <AppIcon name="arrowLeft" size={14} />
+          <span>К ленте</span>
         </button>
       </div>
 
@@ -67,7 +69,9 @@ export function FavoritesPage({
         <div className="state-card error">{error}</div>
       ) : visibleListings.length === 0 ? (
         <div className="empty-state">
-          <span aria-hidden="true">♡</span>
+          <span className="empty-state-icon" aria-hidden="true">
+            <HeartIcon size={30} />
+          </span>
           <h3>В избранном пока пусто</h3>
           <p>Нажимай на сердечко на понравившихся объявлениях, чтобы вернуться к ним позже.</p>
           <button type="button" onClick={onBack}>

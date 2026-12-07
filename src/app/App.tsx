@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FeedFilters } from '../components/FeedFilters';
+import { AppIcon, HeartIcon, HeroToteIllustration } from '../components/Icons';
 import { ListingCard } from '../components/ListingCard';
 import { ALL_KBR_SETTLEMENTS } from '../constants/settlements';
 import { AuthDialog } from '../features/auth/AuthDialog';
@@ -428,7 +429,11 @@ function App() {
             }}
           >
             <span className="profile-icon" aria-hidden="true">
-              {user ? (displayName.slice(0, 1) || 'П').toLocaleUpperCase('ru') : '↗'}
+              {user ? (
+                (displayName.slice(0, 1) || 'П').toLocaleUpperCase('ru')
+              ) : (
+                <AppIcon name="arrowUpRight" size={13} />
+              )}
             </span>
             <span>{authLoading ? 'Загрузка…' : user ? displayName || 'Профиль' : 'Войти'}</span>
           </button>
@@ -454,7 +459,10 @@ function App() {
                 </p>
                 <div className="hero-cta-row">
                   <a className="hero-cta" href="#listings">
-                    Смотреть объявления <span aria-hidden="true">↘</span>
+                    Смотреть объявления{' '}
+                    <span aria-hidden="true">
+                      <AppIcon name="arrowDownRight" size={16} />
+                    </span>
                   </a>
                   <button
                     className="hero-secondary-cta"
@@ -473,9 +481,15 @@ function App() {
                 </div>
                 <div className="hero-note">
                   <span className="note-avatars" aria-hidden="true">
-                    <i>☀</i>
-                    <i>✿</i>
-                    <i>↗</i>
+                    <i>
+                      <AppIcon name="sun" size={11} />
+                    </i>
+                    <i>
+                      <AppIcon name="sparkles" size={11} />
+                    </i>
+                    <i>
+                      <AppIcon name="pin" size={11} />
+                    </i>
                   </span>
                   <span>
                     {profile?.settlement
@@ -487,19 +501,31 @@ function App() {
 
               <div className="hero-art" aria-label="Иллюстрация вещей для обмена">
                 <div className="art-sun" />
-                <div className="art-spark spark-one">✳</div>
-                <div className="art-spark spark-two">✦</div>
+                <div className="art-spark spark-one" aria-hidden="true">
+                  <AppIcon name="sparkles" size={28} />
+                </div>
+                <div className="art-spark spark-two" aria-hidden="true">
+                  <AppIcon name="sparkles" size={20} />
+                </div>
                 <div className="art-card art-card-back">
                   <span>ОТДАЮ</span>
-                  <strong>♡</strong>
+                  <strong>
+                    <HeartIcon size={36} />
+                  </strong>
                 </div>
-                <div className="art-bag">👜</div>
+                <div className="art-bag">
+                  <HeroToteIllustration />
+                </div>
                 <div className="art-card art-card-front">
                   <span>НАХОДИ СВОЁ</span>
-                  <strong>✳</strong>
+                  <strong>
+                    <AppIcon name="sparkles" size={34} />
+                  </strong>
                 </div>
                 <div className="art-caption">
-                  <span className="caption-pin">⌖</span>
+                  <span className="caption-pin" aria-hidden="true">
+                    <AppIcon name="pin" size={14} />
+                  </span>
                   <span>
                     Начинается
                     <br />с твоего района
@@ -509,7 +535,9 @@ function App() {
 
               <div className="hero-stamp">
                 <span>СОСЕДИ</span>
-                <strong>↗</strong>
+                <strong>
+                  <AppIcon name="arrowUpRight" size={19} />
+                </strong>
                 <span>ПО СОСЕДСТВУ</span>
               </div>
             </section>
@@ -538,7 +566,9 @@ function App() {
 
               {!isSupabaseConfigured ? (
                 <div className="empty-state">
-                  <span aria-hidden="true">⚙</span>
+                  <span className="empty-state-icon" aria-hidden="true">
+                    <AppIcon name="settings" size={30} />
+                  </span>
                   <h3>База данных ещё не подключена</h3>
                   <p>
                     Добавь <code>VITE_SUPABASE_URL</code> и <code>VITE_SUPABASE_ANON_KEY</code> в{' '}
@@ -553,7 +583,9 @@ function App() {
                 </div>
               ) : feedError ? (
                 <div className="empty-state">
-                  <span aria-hidden="true">!</span>
+                  <span className="empty-state-icon" aria-hidden="true">
+                    <AppIcon name="alert" size={30} />
+                  </span>
                   <h3>Не удалось загрузить ленту</h3>
                   <p>{feedError}</p>
                   <button type="button" onClick={() => void loadFeed()}>
@@ -562,7 +594,9 @@ function App() {
                 </div>
               ) : visibleListings.length === 0 ? (
                 <div className="empty-state">
-                  <span aria-hidden="true">⌕</span>
+                  <span className="empty-state-icon" aria-hidden="true">
+                    <AppIcon name="search" size={30} />
+                  </span>
                   <h3>
                     {listings.length === 0
                       ? 'В ленте пока нет объявлений'
@@ -611,7 +645,7 @@ function App() {
 
             <section className="community-strip" id="how-it-works">
               <div className="community-icon" aria-hidden="true">
-                ✳
+                <AppIcon name="sparkles" size={22} />
               </div>
               <div>
                 <h2>
@@ -633,7 +667,10 @@ function App() {
                   navigateTo('create');
                 }}
               >
-                Разместить объявление <span aria-hidden="true">↗</span>
+                Разместить объявление{' '}
+                <span aria-hidden="true">
+                  <AppIcon name="arrowUpRight" size={15} />
+                </span>
               </button>
             </section>
           </>
@@ -773,7 +810,9 @@ function App() {
           className={view === 'feed' ? 'mobile-nav-item active' : 'mobile-nav-item'}
           onClick={() => navigateTo('feed')}
         >
-          <span aria-hidden="true">✳</span>
+          <span className="mobile-nav-icon" aria-hidden="true">
+            <AppIcon name="grid" size={19} />
+          </span>
           <span>Лента</span>
         </button>
         <button
@@ -787,7 +826,9 @@ function App() {
             navigateTo('favorites');
           }}
         >
-          <span aria-hidden="true">♡</span>
+          <span className="mobile-nav-icon" aria-hidden="true">
+            <HeartIcon filled={view === 'favorites'} size={19} />
+          </span>
           <span>Избранное</span>
         </button>
         <button
@@ -802,7 +843,9 @@ function App() {
             navigateTo('create');
           }}
         >
-          <span aria-hidden="true">+</span>
+          <span className="mobile-nav-icon" aria-hidden="true">
+            <AppIcon name="plus" size={18} />
+          </span>
           <span>Подать</span>
         </button>
         <button
@@ -816,8 +859,8 @@ function App() {
             navigateTo('messages');
           }}
         >
-          <span aria-hidden="true">
-            💬
+          <span className="mobile-nav-icon" aria-hidden="true">
+            <AppIcon name="message" size={19} />
             {unreadMessagesCount > 0 && <i className="mobile-badge">{unreadMessagesCount}</i>}
           </span>
           <span>Чаты</span>
@@ -835,7 +878,9 @@ function App() {
             navigateTo('profile');
           }}
         >
-          <span aria-hidden="true">☺</span>
+          <span className="mobile-nav-icon" aria-hidden="true">
+            <AppIcon name="user" size={19} />
+          </span>
           <span>{user ? 'Профиль' : 'Войти'}</span>
         </button>
       </nav>
