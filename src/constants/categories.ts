@@ -1,8 +1,9 @@
+import type { CategoryIconName } from '../components/Icons';
 import type { DealType, ReportReason } from '../types/marketplace';
 
 export interface CategoryMeta {
   label: string;
-  icon: string;
+  icon: CategoryIconName;
   tone: 'peach' | 'mint' | 'lilac' | 'yellow' | 'blue' | 'pink';
 }
 
@@ -11,34 +12,34 @@ export const MAX_DAILY_LISTINGS = 5;
 export const MAX_ACTIVE_LISTINGS = 50;
 
 export const PRODUCT_CATEGORIES: readonly CategoryMeta[] = [
-  { label: 'Одежда и обувь', icon: '🧥', tone: 'peach' },
-  { label: 'Электроника', icon: '📱', tone: 'blue' },
-  { label: 'Для дома', icon: '🪴', tone: 'mint' },
-  { label: 'Мебель', icon: '🪑', tone: 'yellow' },
-  { label: 'Авто', icon: '🚗', tone: 'blue' },
-  { label: 'Мото', icon: '🏍️', tone: 'pink' },
-  { label: 'Игры и приставки', icon: '🎮', tone: 'lilac' },
-  { label: 'Книги', icon: '📚', tone: 'yellow' },
-  { label: 'Детское', icon: '🧸', tone: 'peach' },
-  { label: 'Животные и товары для животных', icon: '🐾', tone: 'mint' },
-  { label: 'Спорт', icon: '🚲', tone: 'mint' },
-  { label: 'Музыка и инструменты', icon: '🎸', tone: 'lilac' },
-  { label: 'Красота', icon: '✨', tone: 'pink' },
-  { label: 'Инструменты', icon: '🛠️', tone: 'yellow' },
-  { label: 'Сад и дача', icon: '🌿', tone: 'mint' },
-  { label: 'Другое', icon: '📦', tone: 'peach' },
+  { label: 'Одежда и обувь', icon: 'apparel', tone: 'peach' },
+  { label: 'Электроника', icon: 'electronics', tone: 'blue' },
+  { label: 'Для дома', icon: 'home', tone: 'mint' },
+  { label: 'Мебель', icon: 'furniture', tone: 'yellow' },
+  { label: 'Авто', icon: 'car', tone: 'blue' },
+  { label: 'Мото', icon: 'moto', tone: 'pink' },
+  { label: 'Игры и приставки', icon: 'gaming', tone: 'lilac' },
+  { label: 'Книги', icon: 'books', tone: 'yellow' },
+  { label: 'Детское', icon: 'kids', tone: 'peach' },
+  { label: 'Животные и товары для животных', icon: 'pets', tone: 'mint' },
+  { label: 'Спорт', icon: 'sport', tone: 'mint' },
+  { label: 'Музыка и инструменты', icon: 'music', tone: 'lilac' },
+  { label: 'Красота', icon: 'beauty', tone: 'pink' },
+  { label: 'Инструменты', icon: 'tools', tone: 'yellow' },
+  { label: 'Сад и дача', icon: 'garden', tone: 'mint' },
+  { label: 'Другое', icon: 'box', tone: 'peach' },
 ];
 
 export const SERVICE_CATEGORIES: readonly CategoryMeta[] = [
-  { label: 'Ремонт и строительство', icon: '🔨', tone: 'yellow' },
-  { label: 'Репетиторство и обучение', icon: '📖', tone: 'blue' },
-  { label: 'Красота и уход', icon: '💇', tone: 'pink' },
-  { label: 'Фото и видео', icon: '📷', tone: 'lilac' },
-  { label: 'Автоуслуги', icon: '🔧', tone: 'blue' },
-  { label: 'IT и настройка техники', icon: '💻', tone: 'mint' },
-  { label: 'Перевозки и помощь', icon: '🚐', tone: 'peach' },
-  { label: 'Пошив и уход за вещами', icon: '🪡', tone: 'pink' },
-  { label: 'Другие услуги', icon: '✦', tone: 'mint' },
+  { label: 'Ремонт и строительство', icon: 'construction', tone: 'yellow' },
+  { label: 'Репетиторство и обучение', icon: 'education', tone: 'blue' },
+  { label: 'Красота и уход', icon: 'beauty_care', tone: 'pink' },
+  { label: 'Фото и видео', icon: 'photo_video', tone: 'lilac' },
+  { label: 'Автоуслуги', icon: 'auto_service', tone: 'blue' },
+  { label: 'IT и настройка техники', icon: 'it_tech', tone: 'mint' },
+  { label: 'Перевозки и помощь', icon: 'delivery', tone: 'peach' },
+  { label: 'Пошив и уход за вещами', icon: 'tailoring', tone: 'pink' },
+  { label: 'Другие услуги', icon: 'services_other', tone: 'mint' },
 ];
 
 export const ALL_CATEGORIES: readonly CategoryMeta[] = [
@@ -55,9 +56,9 @@ export const SERVICE_PAYMENT_PRESETS: readonly string[] = [
 ];
 
 export const DEAL_META: Record<DealType, { label: string; badge: string; short: string }> = {
-  sell: { label: 'Продам', badge: '💰 Продам', short: 'Продам' },
-  barter: { label: 'Обменяю', badge: '🔄 Обменяю', short: 'Бартер' },
-  free: { label: 'Отдам бесплатно', badge: '🎁 Бесплатно', short: 'Бесплатно' },
+  sell: { label: 'Продам', badge: 'Продам', short: 'Продам' },
+  barter: { label: 'Обменяю', badge: 'Обменяю', short: 'Бартер' },
+  free: { label: 'Отдам бесплатно', badge: 'Бесплатно', short: 'Бесплатно' },
 };
 
 export const REPORT_REASONS: readonly { value: ReportReason; label: string }[] = [
@@ -73,7 +74,7 @@ export function getCategoryMeta(category: string): CategoryMeta {
   return (
     ALL_CATEGORIES.find((item) => item.label === category) ?? {
       label: category,
-      icon: '✳',
+      icon: 'default',
       tone: 'mint',
     }
   );

@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { AppIcon } from '../../components/Icons';
 import { KBR_SETTLEMENTS } from '../../constants/settlements';
 import { isSupabaseConfigured, supabase } from '../../lib/supabase';
 
@@ -218,7 +219,7 @@ export function AuthDialog({
     >
       <section className="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
         <button className="auth-close" type="button" aria-label="Закрыть" onClick={onClose}>
-          ×
+          <AppIcon name="close" size={17} />
         </button>
         <div className="auth-mark" aria-hidden="true">
           т
@@ -370,7 +371,9 @@ export function AuthDialog({
                   : mode === 'reset'
                     ? 'Отправить ссылку'
                     : 'Сохранить новый пароль'}
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true">
+              <AppIcon name="arrowUpRight" size={16} />
+            </span>
           </button>
         </form>
         <p className="auth-terms">

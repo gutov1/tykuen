@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { AppIcon, HeartIcon } from '../../components/Icons';
 import { ListingCard } from '../../components/ListingCard';
 import { KBR_SETTLEMENTS } from '../../constants/settlements';
 import { extractErrorMessage, formatRegistrationDate } from '../../lib/format';
@@ -210,7 +211,8 @@ export function ProfilePage({
     <section className="subpage profile-page">
       <div className="page-top-bar">
         <button className="back-pill" type="button" onClick={onBack}>
-          ← К ленте
+          <AppIcon name="arrowLeft" size={14} />
+          <span>К ленте</span>
         </button>
         <button
           className="btn-ghost"
@@ -230,9 +232,12 @@ export function ProfilePage({
         <div className="seller-hero-info">
           <div className="eyebrow">ЛИЧНЫЙ КАБИНЕТ</div>
           <h1>{displayName}</h1>
-          <p>
-            📍 {displaySettlement}
-            {profile ? ` · На Тыкуэн ${formatRegistrationDate(profile.created_at)}` : ''}
+          <p className="inline-icon-text">
+            <AppIcon name="pin" size={13} />
+            <span>
+              {displaySettlement}
+              {profile ? ` · На Тыкуэн ${formatRegistrationDate(profile.created_at)}` : ''}
+            </span>
           </p>
         </div>
         <div className="profile-hero-actions">
@@ -292,7 +297,9 @@ export function ProfilePage({
             <div className="state-card">Загружаем ваши объявления…</div>
           ) : activeListings.length === 0 ? (
             <div className="empty-state">
-              <span aria-hidden="true">✳</span>
+              <span className="empty-state-icon" aria-hidden="true">
+                <AppIcon name="package" size={30} />
+              </span>
               <h3>У вас пока нет активных объявлений</h3>
               <p>Опубликуйте вещь, обмен или услугу — это займёт пару минут.</p>
               <button type="button" onClick={onOpenCreate}>
@@ -324,7 +331,8 @@ export function ProfilePage({
                         className="btn-primary-lime"
                         onClick={() => void handleMarkSold(item.id)}
                       >
-                        ✓ Продано
+                        <AppIcon name="check" size={14} />
+                        <span>Продано</span>
                       </button>
                     </div>
                   </div>
@@ -341,7 +349,9 @@ export function ProfilePage({
             <div className="state-card">Загружаем историю…</div>
           ) : soldListings.length === 0 ? (
             <div className="empty-state">
-              <span aria-hidden="true">✓</span>
+              <span className="empty-state-icon" aria-hidden="true">
+                <AppIcon name="check" size={30} />
+              </span>
               <h3>Проданных объявлений пока нет</h3>
               <p>Когда отметите объявление как «Продано», оно перейдёт сюда, а чаты сохранятся.</p>
             </div>
@@ -366,7 +376,9 @@ export function ProfilePage({
         <>
           {visibleFavorites.length === 0 ? (
             <div className="empty-state">
-              <span aria-hidden="true">♡</span>
+              <span className="empty-state-icon" aria-hidden="true">
+                <HeartIcon size={30} />
+              </span>
               <h3>Избранное пусто</h3>
               <p>Отмечайте понравившиеся объявления в ленте, чтобы не потерять их.</p>
               <button type="button" onClick={onBack}>

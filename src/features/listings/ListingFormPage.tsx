@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { AppIcon, CategoryIcon, DealIcon } from '../../components/Icons';
 import {
   DEAL_META,
   MAX_ACTIVE_LISTINGS,
@@ -6,6 +7,7 @@ import {
   PRODUCT_CATEGORIES,
   SERVICE_CATEGORIES,
   SERVICE_PAYMENT_PRESETS,
+  getCategoryMeta,
 } from '../../constants/categories';
 import { KBR_SETTLEMENTS } from '../../constants/settlements';
 import { extractErrorMessage } from '../../lib/format';
@@ -102,6 +104,7 @@ export function ListingFormPage({
   }, [isEdit, userId]);
 
   const categories = kind === 'product' ? PRODUCT_CATEGORIES : SERVICE_CATEGORIES;
+  const selectedCategoryMeta = getCategoryMeta(category);
   const isFree = dealTypes.includes('free');
   const hasSell = dealTypes.includes('sell');
   const hasBarter = dealTypes.includes('barter');
@@ -244,7 +247,8 @@ export function ListingFormPage({
     <section className="subpage form-page">
       <div className="page-top-bar">
         <button className="back-pill" type="button" onClick={onCancel}>
-          ← Отмена
+          <AppIcon name="arrowLeft" size={14} />
+          <span>Отмена</span>
         </button>
       </div>
 
@@ -330,17 +334,25 @@ export function ListingFormPage({
 
             <label className="form-field">
               <span>{kind === 'service' ? 'Категория услуги *' : 'Категория *'}</span>
-              <select
-                value={category}
-                onChange={(event) => setCategory(event.target.value)}
-                required
-              >
-                {categories.map((cat) => (
-                  <option key={cat.label} value={cat.label}>
-                    {cat.icon} {cat.label}
-                  </option>
-                ))}
-              </select>
+              <div className="form-select-with-icon">
+                <span
+                  className={`category-chip-icon ${selectedCategoryMeta.tone}`}
+                  aria-hidden="true"
+                >
+                  <CategoryIcon icon={selectedCategoryMeta.icon} size={14} />
+                </span>
+                <select
+                  value={category}
+                  onChange={(event) => setCategory(event.target.value)}
+                  required
+                >
+                  {categories.map((cat) => (
+                    <option key={cat.label} value={cat.label}>
+                      {cat.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </label>
           </div>
 
@@ -365,7 +377,8 @@ export function ListingFormPage({
                       aria-pressed={selected}
                       onClick={() => toggleProductDeal(deal)}
                     >
-                      {DEAL_META[deal].badge}
+                      <DealIcon deal={deal} size={14} />
+                      <span>{DEAL_META[deal].badge}</span>
                     </button>
                   );
                 })}
@@ -378,14 +391,16 @@ export function ListingFormPage({
                     className={!isFree ? 'deal-toggle active' : 'deal-toggle'}
                     onClick={() => toggleServiceDeal(false)}
                   >
-                    💰 Платная услуга / договорная
+                    <AppIcon name="tag" size={14} />
+                    <span>Платная услуга / договорная</span>
                   </button>
                   <button
                     type="button"
                     className={isFree ? 'deal-toggle active' : 'deal-toggle'}
                     onClick={() => toggleServiceDeal(true)}
                   >
-                    🎁 Бесплатно / взаимопомощь
+                    <DealIcon deal="free" size={14} />
+                    <span>Бесплатно / взаимопомощь</span>
                   </button>
                 </div>
 
@@ -528,7 +543,7 @@ export function ListingFormPage({
               disabled={busy || quotaLoading || limitBlocked}
             >
               {busy ? 'Сохраняем…' : isEdit ? 'Сохранить изменения' : 'Опубликовать объявление'}
-              <span aria-hidden="true">↗</span>
+              <AppIcon name="arrowUpRight" size={15} />
             </button>
           </div>
         </form>

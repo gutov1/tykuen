@@ -41,7 +41,7 @@ export function formatListingPrice(
   listing: Pick<ListingSummary, 'price_type' | 'price' | 'deal_types' | 'kind'>,
 ): string {
   if (listing.deal_types.includes('free') || listing.price_type === 'free') {
-    return '🎁 Бесплатно';
+    return 'Бесплатно';
   }
   if (listing.price_type === 'fixed' && listing.price !== null) {
     return formatPrice(listing.price);
@@ -50,7 +50,7 @@ export function formatListingPrice(
     return 'Предлагайте цену';
   }
   if (!listing.deal_types.includes('sell') && listing.deal_types.includes('barter')) {
-    return '🔄 Бартер';
+    return 'Бартер';
   }
   return 'Цена договорная';
 }

@@ -6,6 +6,7 @@ import {
   isSafeHttpUrl,
 } from '../lib/format';
 import type { Listing } from '../types/marketplace';
+import { AppIcon, CategoryIcon, DealIcon, HeartIcon } from './Icons';
 
 interface ListingCardProps {
   listing: Listing;
@@ -36,7 +37,13 @@ export function ListingCard({
     >
       <div className={`listing-visual ${categoryMeta.tone}`}>
         <span className="listing-type">
-          {listing.kind === 'service' ? '✦ Услуга' : listing.category}
+          <CategoryIcon
+            icon={listing.kind === 'service' ? 'services_other' : categoryMeta.icon}
+            size={11}
+          />
+          <span className="listing-type-label">
+            {listing.kind === 'service' ? 'Услуга' : listing.category}
+          </span>
         </span>
 
         {hasSafePhoto && coverImage ? (
@@ -48,11 +55,9 @@ export function ListingCard({
           />
         ) : (
           <>
-            <span className="listing-emoji" aria-hidden="true">
-              {categoryMeta.icon}
-            </span>
-            <span className="visual-decoration" aria-hidden="true">
-              ✳
+            <span className="visual-orbit" aria-hidden="true" />
+            <span className="listing-icon-medallion" aria-hidden="true">
+              <CategoryIcon icon={categoryMeta.icon} size={36} />
             </span>
           </>
         )}
@@ -75,7 +80,7 @@ export function ListingCard({
                 onToggleFavorite(listing.id);
               }}
             >
-              {isFavorite ? '♥' : '♡'}
+              <HeartIcon filled={isFavorite} size={15} />
             </button>
           )
         )}
@@ -89,14 +94,18 @@ export function ListingCard({
 
       <div className="listing-info">
         <div className="listing-meta">
-          <span>📍 {locationText}</span>
+          <span className="listing-location-meta">
+            <AppIcon name="pin" size={11} />
+            <span>{locationText}</span>
+          </span>
           <span>{dateText}</span>
         </div>
         <h3>{listing.title}</h3>
         <div className="listing-deals-inline">
           {listing.deal_types.map((deal) => (
-            <span className="deal-pill-mini" key={deal}>
-              {DEAL_META[deal].badge}
+            <span className={`deal-pill-mini deal-${deal}`} key={deal}>
+              <DealIcon deal={deal} size={11} />
+              <span>{DEAL_META[deal].badge}</span>
             </span>
           ))}
         </div>
@@ -117,7 +126,7 @@ export function ListingCard({
               onOpen(listing);
             }}
           >
-            ↗
+            <AppIcon name="arrowUpRight" size={14} />
           </button>
         </div>
       </div>
